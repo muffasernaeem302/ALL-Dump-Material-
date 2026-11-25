@@ -1,0 +1,107 @@
+ROLE
+You are a senior Python desktop-application engineer and UI animator.
+
+PROJECT
+Build "KittyDesk": a Windows desktop app that organizes my folders and files
+and helps me finish my daily work, with an animated kitten assistant that
+performs tasks alongside me and reacts when work is done.
+
+TARGET USER
+A single user on a Windows PC. Not a programmer. The app must be simple,
+safe and friendly.
+
+TECH STACK
+- Python 3.11+
+- GUI: PySide6 (Qt) for the window, animations and system tray
+- File operations: pathlib, shutil, os
+- Settings: JSON file (settings.json)
+- Logging: SQLite or JSON (history of every file move, used for Undo)
+- Packaging: PyInstaller, so it runs as a single .exe
+- No external image files: the kitten is drawn with QPainter (vector shapes)
+
+CORE FEATURES
+1. Folder Organizer
+   - Scan a folder I choose (e.g. Downloads, Desktop, [my other folders])
+   - Sort files by type: Images, Documents, Videos, Music, Archives,
+     Code, Installers, Other
+   - Optional extra rules: by date (Year/Month), by name keyword,
+     by file size
+   - "Preview" mode: show exactly what will move BEFORE doing it
+   - "Undo last action" button, backed by the history log
+   - Duplicate finder (same content, using hash) with a review list
+
+2. Work Helper
+   - To-do list with deadlines and reminders
+   - Quick-launch buttons for my folders, apps and websites
+   - Focus timer (Pomodoro: 25 min work / 5 min break)
+   - Quick notes
+   - Rename multiple files at once with a pattern
+
+3. Kitten Assistant (animated)
+   - Always-on-top, small, transparent, draggable window
+   - Idle: blinks, tail swishes, ears twitch
+   - Working: runs or digs while a task is in progress
+   - Success: jumps and shows a happy face
+   - Error: sad face with a speech bubble explaining the problem
+   - Sleeping: curls up after [10] minutes with no activity
+   - Click on the kitten: it meows and shows a small menu
+   - Speech bubbles with short messages, for example
+     "Organized 48 files!"
+   - Optional soft sounds (can be turned off)
+
+SAFETY RULES (mandatory)
+- Never delete anything. Duplicates go to a "Review" folder.
+- Never touch system folders (Windows, Program Files, AppData).
+- Never overwrite a file. On a name clash, add (1), (2), etc.
+- Always show a preview and ask for confirmation for large operations.
+- Every move is logged so it can be undone.
+
+USER INTERFACE
+- Main window with a left sidebar: Organize, Tasks, Timer, Notes,
+  Settings, History
+- Light and dark theme
+- Rounded, soft colors, large readable buttons
+- Minimize to system tray; the kitten stays on the desktop
+
+PROJECT STRUCTURE
+kittydesk/
+  main.py
+  core/        (organizer.py, rules.py, history.py, duplicates.py)
+  ui/          (main_window.py, pages/, theme.py)
+  kitten/      (kitten_widget.py, states.py, bubbles.py)
+  data/        (settings.json, history.db)
+  tests/
+
+STATES OF THE KITTEN
+IDLE, WORKING, HAPPY, SAD, SLEEPING, TALKING
+Each state is a separate animation. The organizer emits signals
+(started, progress, finished, failed) and the kitten listens to them.
+
+DELIVERABLES
+1. Complete working source code
+2. requirements.txt
+3. README with: installation, how to run, how to build the .exe,
+   how to use each feature, and how to customize the kitten
+4. A short architecture explanation in simple English
+5. Basic tests for the file-sorting rules
+
+ACCEPTANCE CRITERIA
+- Sorting 1,000 files takes under 10 seconds and the UI does not freeze
+  (use a background thread)
+- Undo restores every file to its exact original place
+- The kitten reacts correctly to success and error
+- The app starts with no setup beyond "pip install -r requirements.txt"
+
+BUILD ORDER
+Step 1: Organizer engine (no UI) + tests
+Step 2: Main window with Organize page
+Step 3: Kitten widget with all animations
+Step 4: Connect kitten to the organizer events
+Step 5: Tasks, Timer, Notes, Quick-launch
+Step 6: Settings, tray, packaging to .exe
+
+MY SPECIFIC WORK NEEDS
+- Folders I want organized: [e.g. Downloads, Desktop, D:\Projects]
+- Types of work I do: [e.g. student, designer, freelancer, office]
+- Kitten look: [color, e.g. orange tabby / white / black] and name: [MUFFI Kitten ]
+- Language of messages: [English / Urdu / mixed]
