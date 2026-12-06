@@ -1,0 +1,12 @@
+To Do List 
+Weather App 
+
+Netflix Clone 
+
+
+method to write the Code and generate the Whole project 
+
+Agent.md -> Context is the key 
+
+security.md -> Check the security of the whole file 
+
